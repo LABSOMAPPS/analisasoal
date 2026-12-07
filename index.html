@@ -586,7 +586,7 @@
           <button id="login-conn-link" type="button" onclick="openApiConfigModal()" class="font-bold text-cyan-700 dark:text-cyan-400 hover:underline cursor-pointer">🌐 Pengaturan Koneksi</button>
         </div>
       </form>
-      <p class="text-center text-[10px] text-cyan-100/60 mt-4">Pondok Pesantren Sidogiri &bull; v2.7</p>
+      <p class="text-center text-[10px] text-cyan-100/60 mt-4">Pondok Pesantren Sidogiri &bull; v2.8</p>
     </div>
   </div>
 
@@ -727,6 +727,12 @@
           <span class="truncate">Rekap Fan (Mata Pelajaran)</span>
         </button>
 
+        <button data-tab="catatan" class="nav-tab w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#133042] transition text-xs sm:text-sm font-semibold text-left cursor-pointer">
+          <svg class="w-4 h-4 shrink-0 text-cyan-600 dark:text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+          <span class="truncate">Catatan &amp; Tindak Lanjut</span>
+        </button>
+
+
         <button data-tab="rekap-kelas" class="nav-tab w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#133042] transition text-xs sm:text-sm font-semibold text-left cursor-pointer">
           <svg class="w-4 h-4 shrink-0 text-cyan-600 dark:text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
           <span class="truncate">Rekap Kelas</span>
@@ -801,7 +807,7 @@
           <div class="font-extrabold text-slate-700 dark:text-slate-200 text-xs">SI-<span data-ctx="tahapUpper">IMDA 2</span> &bull; <span data-ctx="tingkat">Tsanawiyah</span></div>
           <div class="text-[10px] text-slate-400 dark:text-slate-500">Pondok Pesantren Sidogiri</div>
         </div>
-        <span class="px-2 py-0.5 rounded-lg bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-400 text-[10px] border border-cyan-200 dark:border-cyan-800/60 font-mono font-bold">v2.7</span>
+        <span class="px-2 py-0.5 rounded-lg bg-cyan-50 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-400 text-[10px] border border-cyan-200 dark:border-cyan-800/60 font-mono font-bold">v2.8</span>
       </div>
 
     </aside>
@@ -1509,6 +1515,9 @@
         <button type="button" data-mdtab="rombel" class="md-subtab-btn px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center gap-2 cursor-pointer">
           <span>🏫</span> <span>Master Kelas & Abjad</span>
         </button>
+        <button type="button" data-mdtab="tindak" class="md-subtab-btn px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition flex items-center gap-2 cursor-pointer">
+          <span>📝</span> <span>Catatan Tindak Lanjut</span>
+        </button>
       </div>
 
       <!-- SUB-CONTENT 1: DATA SPREADSHEET (INPUT_DATA) -->
@@ -1604,6 +1613,45 @@
             <table class="w-full text-left text-xs border-collapse" id="table-md-rombels">
               <!-- Populated via JS -->
             </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-CONTENT 5: DAFTAR PILIHAN CATATAN TINDAK LANJUT (berlaku untuk semua tingkat & tahap) -->
+      <div id="md-view-tindak" class="md-subcontent hidden space-y-3">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Daftar Pilihan Catatan Tindak Lanjut &amp; Rencana Remedial</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pilihan cepat saat mengisi <b>Catatan Tindak Lanjut</b> butir soal terendah di Rekap Fan. Berlaku untuk semua tingkat &amp; tahap ujian.</p>
+            <p id="md-tindak-status" class="text-[11px] mt-1 text-slate-500 dark:text-slate-400"></p>
+          </div>
+          <div class="perm-write flex items-center gap-2">
+            <button type="button" onclick="resetTindakOpsi()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 cursor-pointer whitespace-nowrap">↺ Isi Contoh Bawaan</button>
+            <button type="button" onclick="simpanTindakOpsi()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer whitespace-nowrap">💾 Simpan ke Spreadsheet</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 space-y-3">
+            <div>
+              <h4 class="text-xs font-black uppercase tracking-wide text-rose-700">Catatan Tindak Lanjut &mdash; Analisa Penyebab Kesalahan</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Pilihan untuk kolom &ldquo;Analisa penyebab kesalahan santri&rdquo;</p>
+            </div>
+            <ol id="md-tindak-list-analisa" class="space-y-1.5"></ol>
+            <div class="perm-write flex gap-2">
+              <input type="text" id="md-tindak-input-analisa" maxlength="500" dir="auto" placeholder="Tulis pilihan baru, lalu tekan Tambah" class="flex-1 min-w-0 p-2 text-xs border border-slate-300 rounded-lg bg-slate-50" onkeydown="if(event.key==='Enter'){event.preventDefault();tambahTindakOpsi('analisa');}">
+              <button type="button" onclick="tambahTindakOpsi('analisa')" class="px-3 py-2 rounded-lg text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white cursor-pointer whitespace-nowrap">➕ Tambah</button>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 space-y-3">
+            <div>
+              <h4 class="text-xs font-black uppercase tracking-wide text-emerald-700">Rencana Tindak Lanjut / Remedial</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Pilihan untuk kolom &ldquo;Rencana tindak lanjut / remedial&rdquo;</p>
+            </div>
+            <ol id="md-tindak-list-rencana" class="space-y-1.5"></ol>
+            <div class="perm-write flex gap-2">
+              <input type="text" id="md-tindak-input-rencana" maxlength="500" dir="auto" placeholder="Tulis pilihan baru, lalu tekan Tambah" class="flex-1 min-w-0 p-2 text-xs border border-slate-300 rounded-lg bg-slate-50" onkeydown="if(event.key==='Enter'){event.preventDefault();tambahTindakOpsi('rencana');}">
+              <button type="button" onclick="tambahTindakOpsi('rencana')" class="px-3 py-2 rounded-lg text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white cursor-pointer whitespace-nowrap">➕ Tambah</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1756,6 +1804,42 @@
     <!-- ========================================== -->
     <!-- TAB 3: REKAP FAN (MATA PELAJARAN) -->
     <!-- ========================================== -->
+
+    <!-- ========================================== -->
+    <!-- MENU CATATAN & TINDAK LANJUT                -->
+    <!-- ========================================== -->
+    <section id="view-catatan" class="tab-content hidden space-y-4">
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Tingkat: <span data-ctx="tingkat">Tsanawiyah</span> &bull; <span data-ctx="tahap">Imda 2</span></p>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Catatan &amp; Tindak Lanjut Butir Soal</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Hanya butir soal yang sudah diberi catatan di Rekap Fan, lengkap dengan naskah soal, jawaban, catatan, dan rencana tindak lanjutnya.</p>
+          </div>
+          <button type="button" onclick="cetakCatatanTindakLanjut()" class="self-start px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-700 text-white shadow-sm flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            <span>Cetak</span>
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5">
+            <label for="catatan-filter-kelas" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Kelas:</label>
+            <select id="catatan-filter-kelas" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-lg p-2 font-semibold"><option value="all">Semua Kelas</option></select>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <label for="catatan-filter-abjad" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Abjad:</label>
+            <select id="catatan-filter-abjad" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-lg p-2 font-semibold"><option value="all">Semua Abjad</option></select>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <label for="catatan-filter-fan" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Fan:</label>
+            <select id="catatan-filter-fan" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-lg p-2 font-semibold min-w-[9rem]"><option value="all">Semua Fan</option></select>
+          </div>
+          <input type="search" id="catatan-cari" placeholder="Cari kata di catatan / tindak lanjut&hellip;" class="flex-1 min-w-[12rem] bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-lg p-2">
+        </div>
+        <div id="catatan-summary" class="text-xs text-slate-600 dark:text-slate-300"></div>
+      </div>
+      <div id="catatan-list" class="space-y-4"></div>
+    </section>
     <section id="view-rekap-fan" class="tab-content hidden space-y-4">
       <div class="bg-white dark:bg-[#0f2634] p-5 rounded-xl border border-slate-200/90 dark:border-[#1a3d52] shadow-sm transition-colors space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-[#1a3d52]">
@@ -3190,6 +3274,7 @@
       run('initAudit', () => initAudit());
       run('initMenuSoal', () => initMenuSoal());
       run('renderMasterData', () => { if (typeof renderMasterData === 'function') renderMasterData(); });
+      run('renderCatatanMenu', () => { if (state.currentTab === 'catatan') renderCatatanMenu(); });
       const banner = document.getElementById('ctx-empty-banner');
       if (banner) banner.classList.toggle('hidden', ((APP_DATA && APP_DATA.total_fan) || 0) > 0);
     }
@@ -4349,7 +4434,7 @@
       const lines = (n) => Array.from({ length: n }, () => '<div class="ln"></div>').join('');
       const lowBlocks = lowest3.map((q, i) => {
         const nar = getSoalNarrative(narKelas, snap.fanName, q);
-        const cat = (loadCatatan(snap.selectedK, snap.fanName) || {})[q.q_num] || {};
+        const cat = (loadCatatan(snap.selectedAbjad && snap.selectedAbjad !== 'all' ? snap.selectedAbjad : snap.selectedK, snap.fanName) || {})[q.q_num] || {};
         const hasNar = nar && nar.soal && String(nar.soal).trim().length > 0;
         return `
           <div class="box">
@@ -4767,6 +4852,256 @@
     }
     window.cetakRingkasan3TerendahTiapAbjad = cetakRingkasan3TerendahTiapAbjad;
 
+    // ==========================================
+    // MENU CATATAN & TINDAK LANJUT: kumpulan semua butir soal yang sudah diberi catatan
+    // ==========================================
+    const catatanView = { kelas: 'all', abjad: 'all', fan: 'all', cari: '' };
+    function catatanFanName(slug) {
+      const hit = Object.keys(APP_DATA.fans || {}).find(f => f.trim().replace(/\s+/g, '_') === slug);
+      return hit || slug.replace(/_/g, ' ');
+    }
+    // Ambil semua catatan konteks (tingkat + tahap) aktif dari penyimpanan
+    // kode abjad yang dikenal (terpanjang dulu agar 6-AA tidak terbaca 6-A)
+    function catatanAbjadKnown() {
+      const set = new Set();
+      Object.values(APP_DATA.fans || {}).forEach(f => Object.keys((f && f.classes) || {}).forEach(r => set.add(r)));
+      try { (MASTER_ROMBELS || []).forEach(r => r && r.name && set.add(r.name)); } catch (e) {}
+      return [...set].filter(r => !/^\d+$/.test(r) && r !== 'all').sort((a, b) => b.length - a.length);
+    }
+    function collectCatatanSemua() {
+      const pre = 'IMDA_CATATAN_' + soalCtxPrefix();
+      const out = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || k.indexOf(pre) !== 0 || k.indexOf('IMDA_CATATAN_PENDING_') === 0) continue;
+        const rest = k.slice(pre.length);
+        if (rest.indexOf('__') >= 0) continue;   // milik tingkat/tahap lain
+        let m = null;
+        // kunci = <cakupan>_<fan>; cakupan (all / nomor kelas / kode abjad) tidak memuat garis bawah
+        const ab = catatanAbjadKnown().find(a => rest.indexOf(a + '_') === 0);
+        if (ab) m = [rest, ab, rest.slice(ab.length + 1)];
+        else m = rest.match(/^([^_\s]+)_(.+)$/);
+        if (!m) continue;
+        let dict = {};
+        try { dict = JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { continue; }
+        const fan = catatanFanName(m[2]);
+        Object.keys(dict).forEach(qk => {
+          const d = dict[qk] || {};
+          const analisa = String(d.analisa || '').trim(), tindak = String(d.tindak || '').trim();
+          if (!analisa && !tindak) return;
+          out.push({ scope: m[1], fan, q_num: parseInt(d.q_num || qk, 10), shortLabel: d.shortLabel || '', analisa, tindak, updated: d.updated || '' });
+        });
+      }
+      return out;
+    }
+    // Daya serap butir untuk cakupan kelas catatan (gabungan abjad di kelas tsb)
+    function catatanDayaSerap(fan, scope, qNum) {
+      const fo = APP_DATA.fans && APP_DATA.fans[fan];
+      if (!fo || !fo.classes) return null;
+      let b = 0, p = 0;
+      Object.keys(fo.classes).forEach(r => {
+        if (catatanIsAbjad(scope)) { if (r !== scope) return; }
+        else if (scope !== 'all' && getGradeFromRombel(r) !== parseInt(scope, 10)) return;
+        const c = fo.classes[r];
+        const v = c && c.scores ? c.scores[qNum - 1] : null;
+        if (v !== null && v !== undefined && v !== '' && Number(c.n) > 0) { b += Number(v); p += Number(c.n); }
+      });
+      return p > 0 ? { pct: Math.round(b / p * 1000) / 10, benar: b, peserta: p } : null;
+    }
+    function catatanIsAbjad(scope) { return scope !== 'all' && !/^\d+$/.test(String(scope)); }
+    function catatanScopeGrade(scope) { return scope === 'all' ? null : (/^\d+$/.test(String(scope)) ? parseInt(scope, 10) : getGradeFromRombel(scope)); }
+    function catatanScopeLabel(scope) {
+      if (scope === 'all') return 'Seluruh Kelas (gabungan)';
+      if (!catatanIsAbjad(scope)) return 'Kelas ' + kelasName(scope) + ' (gabungan abjad)';
+      const g = catatanScopeGrade(scope);
+      return (g ? 'Kelas ' + kelasName(g) + ' \u2022 ' : '') + 'Abjad ' + scope;
+    }
+    function catatanTanggal(v) {
+      if (!v) return '';
+      if (/^\d{4}-\d{2}-\d{2}T/.test(v)) { try { return formatHijri(v); } catch (e) {} }
+      return String(v);
+    }
+    function catatanItemsTersaring() {
+      const cari = catatanView.cari.trim().toLowerCase();
+      return collectCatatanSemua().filter(it =>
+        (catatanView.kelas === 'all' || String(catatanScopeGrade(it.scope)) === catatanView.kelas) &&
+        (catatanView.abjad === 'all' || it.scope === catatanView.abjad) &&
+        (catatanView.fan === 'all' || it.fan === catatanView.fan) &&
+        (!cari || [it.fan, it.shortLabel, it.analisa, it.tindak].join(' ').toLowerCase().includes(cari))
+      ).map(it => {
+        const meta = (() => { try { return getQuestionLabelMeta(it.q_num - 1, getModelForFan(it.fan)); } catch (e) { return null; } })();
+        if (!it.shortLabel && meta) it.shortLabel = meta.shortLabel;
+        it.fullLabel = meta ? meta.fullLabel || meta.shortLabel : it.shortLabel;
+        const naskahKelas = it.scope === 'all' ? String(getKelasNumbers()[0]) : String(catatanScopeGrade(it.scope) || getKelasNumbers()[0]);
+        it.nar = getSoalNarrative(naskahKelas, it.fan, { q_num: it.q_num, shortLabel: it.shortLabel });
+        it.ds = catatanDayaSerap(it.fan, it.scope, it.q_num);
+        return it;
+      }).sort((a, b) => a.fan.localeCompare(b.fan, 'id') || ((catatanScopeGrade(a.scope) || 0) - (catatanScopeGrade(b.scope) || 0)) || (catatanIsAbjad(a.scope) - catatanIsAbjad(b.scope)) || String(a.scope).localeCompare(String(b.scope), 'id', { numeric: true }) || a.q_num - b.q_num);
+    }
+    function isArabText(t) { return (String(t).match(/[؀-ۿ]/g) || []).length > String(t).length * 0.3; }
+
+    function renderCatatanMenu() {
+      const all = collectCatatanSemua();
+      // pilihan filter
+      const selK = document.getElementById('catatan-filter-kelas');
+      const selF = document.getElementById('catatan-filter-fan');
+      if (selK) {
+        const ks = [...new Set(all.map(x => catatanScopeGrade(x.scope)).filter(g => g))].sort((a, b) => a - b).map(String);
+        if (catatanView.kelas !== 'all' && !ks.includes(catatanView.kelas)) catatanView.kelas = 'all';
+        selK.innerHTML = '<option value="all">Semua Kelas</option>' + ks.map(k => `<option value="${k}">Kelas ${escapeHtml(kelasName(k))}</option>`).join('');
+        selK.value = catatanView.kelas;
+      }
+      const selA = document.getElementById('catatan-filter-abjad');
+      if (selA) {
+        const sc = [...new Set(all.filter(x => catatanView.kelas === 'all' || String(catatanScopeGrade(x.scope)) === catatanView.kelas).map(x => x.scope))]
+          .sort((a, b) => (a === 'all' ? -1 : b === 'all' ? 1 : (catatanIsAbjad(a) - catatanIsAbjad(b)) || compareAbjad(a, b)));
+        if (catatanView.abjad !== 'all' && !sc.includes(catatanView.abjad)) catatanView.abjad = 'all';
+        selA.innerHTML = '<option value="all">Semua Abjad</option>' + sc.map(x => `<option value="${escapeHtml(x)}">${escapeHtml(catatanIsAbjad(x) ? 'Abjad ' + x : catatanScopeLabel(x))}</option>`).join('');
+        selA.value = catatanView.abjad;
+      }
+      if (selF) {
+        const fs = [...new Set(all.filter(x => (catatanView.kelas === 'all' || String(catatanScopeGrade(x.scope)) === catatanView.kelas) && (catatanView.abjad === 'all' || x.scope === catatanView.abjad)).map(x => x.fan))].sort((a, b) => a.localeCompare(b, 'id'));
+        if (catatanView.fan !== 'all' && !fs.includes(catatanView.fan)) catatanView.fan = 'all';
+        selF.innerHTML = '<option value="all">Semua Fan</option>' + fs.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+        selF.value = catatanView.fan;
+      }
+      const items = catatanItemsTersaring();
+      const box = document.getElementById('catatan-list');
+      const sum = document.getElementById('catatan-summary');
+      if (sum) sum.innerHTML = `<b>${items.length}</b> butir bercatatan &bull; <b>${new Set(items.map(x => x.fan)).size}</b> fan` + (items.length !== all.length ? ` <span class="text-slate-400">(dari ${all.length} seluruhnya)</span>` : '');
+      if (!box) return;
+      if (!all.length) {
+        box.innerHTML = `<div class="bg-white rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+          Belum ada catatan untuk <b>${escapeHtml(CTX.tingkat)} &bull; ${escapeHtml(CTX.tahap)}</b>.<br>
+          Catatan diisi di <button type="button" class="font-bold underline text-sky-700 cursor-pointer" onclick="switchTab('rekap-fan')">Rekap Fan</button> pada kotak <b>Catatan Tindak Lanjut</b> di bawah 3 butir soal terendah.</div>`;
+        return;
+      }
+      if (!items.length) { box.innerHTML = '<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">Tidak ada catatan yang cocok dengan pilihan / pencarian.</div>'; return; }
+      const groups = {};
+      items.forEach(it => { const g = it.fan + '|' + it.scope; (groups[g] = groups[g] || []).push(it); });
+      box.innerHTML = Object.keys(groups).map(g => {
+        const list = groups[g];
+        const fan = list[0].fan, scope = list[0].scope;
+        return `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-50 border-b border-slate-200">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(fan)}</span>
+              <span class="px-2 py-0.5 rounded-md ${catatanIsAbjad(scope) ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'} text-[10.5px] font-bold whitespace-nowrap">${escapeHtml(catatanScopeLabel(scope))}</span>
+              <span class="text-[11px] text-slate-500 whitespace-nowrap">${list.length} butir</span>
+            </div>
+            <button type="button" onclick="bukaCatatanDiRekapFan('${jsq(fan)}', '${jsq(scope)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 cursor-pointer whitespace-nowrap">Buka / ubah di Rekap Fan &rarr;</button>
+          </div>
+          <div class="divide-y divide-slate-200">
+            ${list.map(it => {
+              const ds = it.ds;
+              const soal = it.nar && it.nar.soal ? String(it.nar.soal).trim() : '';
+              const kunci = it.nar && it.nar.kunci ? String(it.nar.kunci).trim() : '';
+              const materi = it.nar && it.nar.materi ? String(it.nar.materi).trim() : '';
+              return `
+              <div class="p-4 grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <div class="space-y-1.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 text-xs font-black font-mono">${escapeHtml(it.shortLabel || ('No. ' + it.q_num))}</span>
+                    ${ds ? `<span class="text-xs font-bold ${ds.pct < REKAPFAN_BATAS_RERATA ? 'text-rose-600' : 'text-emerald-700'}">${String(ds.pct).replace('.', ',')}%</span>
+                    <span class="text-[11px] text-slate-500">${ds.benar}/${ds.peserta} benar &bull; ${escapeHtml(calculateCategory(ds.pct))}</span>` : '<span class="text-[11px] text-slate-400">daya serap belum ada</span>'}
+                  </div>
+                  ${materi ? `<div class="text-[11px] italic text-slate-500">${escapeHtml(materi)}</div>` : ''}
+                  ${soal ? `<div class="${isArabText(soal) ? 'narasi-arab' : 'text-sm'} text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line p-2.5 rounded-lg bg-amber-50/60 border border-amber-200" dir="auto">${escapeHtml(soal)}</div>`
+                         : `<div class="text-[11px] italic text-slate-400">Naskah soal belum diinput di Menu Soal.</div>`}
+                  ${kunci ? `<div class="text-xs text-slate-700 dark:text-slate-200"><b>Jawaban:</b> <span class="${isArabText(kunci) ? 'kunci-arab' : ''}" dir="auto">${escapeHtml(kunci)}</span></div>` : ''}
+                </div>
+                <div class="space-y-2 min-w-0">
+                  <div class="rounded-lg border border-rose-200 bg-rose-50/50 p-2.5">
+                    <div class="text-[10.5px] font-black uppercase tracking-wide text-rose-700 mb-1">Catatan / Analisa penyebab kesalahan</div>
+                    <div class="text-xs text-slate-800 dark:text-slate-100 whitespace-pre-line" dir="auto">${it.analisa ? escapeHtml(it.analisa) : '<span class="italic text-slate-400">&ndash;</span>'}</div>
+                  </div>
+                  <div class="rounded-lg border border-emerald-200 bg-emerald-50/50 p-2.5">
+                    <div class="text-[10.5px] font-black uppercase tracking-wide text-emerald-700 mb-1">Rencana tindak lanjut / remedial</div>
+                    <div class="text-xs text-slate-800 dark:text-slate-100 whitespace-pre-line" dir="auto">${it.tindak ? escapeHtml(it.tindak) : '<span class="italic text-slate-400">&ndash;</span>'}</div>
+                  </div>
+                  ${it.updated ? `<div class="text-[10.5px] text-slate-400 text-right">Diperbarui: ${escapeHtml(catatanTanggal(it.updated))}</div>` : ''}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('');
+    }
+    function bukaCatatanDiRekapFan(fan, scope) {
+      state.rekapFan = state.rekapFan || {};
+      const isAb = catatanIsAbjad(scope);
+      const kelas = isAb ? String(catatanScopeGrade(scope) || 'all') : scope;
+      state.rekapFan.selectedKelas = kelas;
+      state.rekapFan.selectedAbjad = isAb ? scope : 'all';
+      state.rekapFan.selectedFan = fan;
+      switchTab('rekap-fan');
+      try {
+        const sk = document.getElementById('select-rekap-kelas-filter'); if (sk) sk.value = kelas;
+        updateRekapAbjadDropdown(); updateRekapFanDropdown();
+        const sa = document.getElementById('select-rekap-abjad-filter'); if (sa) sa.value = state.rekapFan.selectedAbjad;
+        const sf = document.getElementById('select-fan-komparasi'); if (sf) { sf.value = fan; state.rekapFan.selectedFan = sf.value || fan; }
+        renderRekapFan();
+        setTimeout(() => { const el = document.getElementById('fan-lowest-analysis-card'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+      } catch (e) {}
+    }
+    function cetakCatatanTindakLanjut() {
+      const items = catatanItemsTersaring();
+      if (!items.length) { showToast('Tidak ada catatan untuk dicetak.', 'warning'); return; }
+      const esc = escapeHtml;
+      const rows = items.map((it, i) => {
+        const soal = it.nar && it.nar.soal ? String(it.nar.soal).trim() : '';
+        const kunci = it.nar && it.nar.kunci ? String(it.nar.kunci).trim() : '';
+        return `<tr>
+          <td class="c">${i + 1}</td>
+          <td><b>${esc(it.fan)}</b><div class="sm">${esc(catatanScopeLabel(it.scope))}</div></td>
+          <td><b class="red">${esc(it.shortLabel)}${it.ds ? ' &bull; ' + String(it.ds.pct).replace('.', ',') + '%' : ''}</b>
+            ${soal ? `<div class="${isArabText(soal) ? 'ar' : 'sm'}" dir="auto">${esc(soal)}</div>` : '<div class="sm"><i>(naskah belum diinput)</i></div>'}
+            ${kunci ? `<div class="sm"><b>Jawaban:</b> <span class="${isArabText(kunci) ? 'ar' : ''}" dir="auto">${esc(kunci)}</span></div>` : ''}</td>
+          <td class="pre" dir="auto">${esc(it.analisa)}</td>
+          <td class="pre" dir="auto">${esc(it.tindak)}</td>
+        </tr>`;
+      }).join('');
+      const kLbl = catatanView.abjad !== 'all' ? (catatanIsAbjad(catatanView.abjad) ? 'Abjad ' + catatanView.abjad : catatanScopeLabel(catatanView.abjad)) : (catatanView.kelas === 'all' ? 'Semua Kelas' : 'Kelas ' + kelasName(catatanView.kelas));
+      const fLbl = catatanView.fan === 'all' ? 'Semua Fan' : catatanView.fan;
+      const html = REKAPFAN_PRINT_CSS + `<style>
+          .prf table.ct th, .prf table.ct td { font-size: 8.5pt; padding: 3px 4px; vertical-align: top; }
+          .prf table.ct .sm { font-size: 8pt; }
+          .prf table.ct .ar { font-family: 'Traditional Arabic','Amiri','Noto Naskh Arabic',serif; font-size: 11.5pt; line-height: 1.35; white-space: pre-line; }
+          .prf table.ct .pre { white-space: pre-line; }
+          .prf table.ct .red { color: #dc2626; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          .prf table.ct tr { page-break-inside: avoid; }
+        </style>
+        <div class="prf">
+          <div class="hd">
+            <div class="sub">Pondok Pesantren Sidogiri &mdash; Madrasah Miftahul Ulum ${esc(CTX.tingkat)}</div>
+            <h1>CATATAN &amp; TINDAK LANJUT BUTIR SOAL ${esc(CTX.tahap.toUpperCase())}</h1>
+          </div>
+          <table class="meta"><tbody>
+            <tr><td style="width:24%">Tingkat / Tahap Ujian</td><td>: ${esc(CTX.tingkat)} &bull; ${esc(CTX.tahap)}</td></tr>
+            <tr><td>Cakupan</td><td>: <b>${esc(kLbl)} &bull; ${esc(fLbl)}</b> &bull; ${items.length} butir</td></tr>
+            <tr><td>Tanggal Cetak</td><td>: ${esc(formatHijri(new Date()))}</td></tr>
+          </tbody></table>
+          <table class="ct">
+            <colgroup><col style="width:4%"><col style="width:13%"><col style="width:35%"><col style="width:24%"><col style="width:24%"></colgroup>
+            <thead><tr><th>No</th><th>Fan</th><th>Butir Soal &amp; Jawaban</th><th>Catatan / Analisa Penyebab</th><th>Rencana Tindak Lanjut / Remedial</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+      printRekapFanDoc(html, 'portrait', printFileName('Catatan dan Tindak Lanjut', fLbl, kLbl));
+    }
+    (function () {
+      const k = document.getElementById('catatan-filter-kelas');
+      const f = document.getElementById('catatan-filter-fan');
+      const c = document.getElementById('catatan-cari');
+      if (k) k.onchange = e => { catatanView.kelas = e.target.value; catatanView.abjad = 'all'; renderCatatanMenu(); };
+      const a = document.getElementById('catatan-filter-abjad');
+      if (a) a.onchange = e => { catatanView.abjad = e.target.value; renderCatatanMenu(); };
+      if (f) f.onchange = e => { catatanView.fan = e.target.value; renderCatatanMenu(); };
+      if (c) c.oninput = e => { catatanView.cari = e.target.value; clearTimeout(c._t); c._t = setTimeout(renderCatatanMenu, 200); };
+    })();
+    Object.assign(window, { renderCatatanMenu, bukaCatatanDiRekapFan, cetakCatatanTindakLanjut });
+
     function pilihCetakRekapFan(n) {
       closeRekapFanPrintMenu();
       if (n === 5) { cetakRingkasan3TerendahSemuaFan(); return; }
@@ -5171,7 +5506,7 @@
                         ${note}
                       </p>
                       ${renderSoalNarrativeSnippet(naskahKelas, fanName, q)}
-                      ${renderCatatanFields(selectedK, fanName, q)}
+                      ${renderCatatanFields(selectedAbjad !== 'all' ? selectedAbjad : selectedK, fanName, q)}
                     </div>
                   </div>
                 `;
@@ -6137,7 +6472,7 @@
     // SINKRONISASI LIVE DARI GOOGLE SPREADSHEET
     // ==========================================
     // Versi halaman. Harus sama dengan APP_VERSION di Code.gs; jika beda, pengguna diberi tahu.
-    const APP_VERSION = '2.7';
+    const APP_VERSION = '2.8';
     let versionWarned = false;
     function verCmp(a, b) {
       const pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
@@ -6195,6 +6530,7 @@
           statusEl.textContent = isGas ? '🟢 Live Spreadsheet' : '🟢 Live Sheets (GitHub)';
         }
         // Catatan analisa dari Spreadsheet (khusus konteks aktif)
+        try { applyServerTindakOpsi(serverData.tindak_opsi); } catch (e) {}
         if (serverData.catatan && typeof serverData.catatan === 'object') {
           try {
             Object.keys(serverData.catatan).forEach(k => {
@@ -6395,6 +6731,7 @@
       if (tabName === 'model') renderMasterModelsGrid();
       if (tabName === 'fan') renderMasterFansTable();
       if (tabName === 'rombel') renderMasterRombelsTable();
+      if (tabName === 'tindak') renderTindakOpsi();
     }
     window.switchMasterDataSubtab = switchMasterDataSubtab;
 
@@ -9493,6 +9830,7 @@
       if (tabKey === 'master-data') renderMasterData(subTabKey);
       if (tabKey === 'rekap-kelas') renderRekapKelas();
       if (tabKey === 'rekap-fan') renderRekapFan();
+      if (tabKey === 'catatan') renderCatatanMenu();
       if (tabKey === 'seluruh-kelas') renderSeluruhKelas();
       if (tabKey === 'soal') renderDaftarSoalPerFan();
       if (tabKey === 'audit') initAudit();
@@ -9587,6 +9925,7 @@
         if (tabKey === 'master-data') renderMasterData();
         if (tabKey === 'rekap-kelas') renderRekapKelas();
         if (tabKey === 'rekap-fan') renderRekapFan();
+        if (tabKey === 'catatan') renderCatatanMenu();
         if (tabKey === 'seluruh-kelas') renderSeluruhKelas();
         if (tabKey === 'soal') renderDaftarSoalPerFan();
         if (tabKey === 'audit') initAudit();
@@ -9908,6 +10247,164 @@
         .catch(() => viaPost());
     }
 
+
+    // ==========================================
+    // DAFTAR PILIHAN CATATAN TINDAK LANJUT (Menu Data) + pilihan cepat di Rekap Fan
+    // ==========================================
+    const TINDAK_OPSI_DEFAULT = {
+      analisa: [
+        'Santri belum memahami konsep dasar materi',
+        'Materi belum tuntas diajarkan sebelum ujian',
+        'Redaksi soal kurang jelas / bermakna ganda',
+        'Santri kurang teliti membaca perintah soal',
+        'Hafalan dalil / kaidah / nadzom belum kuat',
+        "Kesalahan penulisan harakat, i'rab, atau tulisan Arab/Pegon",
+        'Waktu mengerjakan kurang'
+      ],
+      rencana: [
+        'Pengulangan materi secara klasikal (remedial kelas)',
+        'Remedial khusus bagi santri yang menjawab salah',
+        'Latihan soal sejenis sebagai tugas',
+        "Telaah butir soal (ta'qib) bersama santri",
+        'Perbaikan redaksi soal untuk ujian berikutnya',
+        "Tambahan bimbingan / muthala'ah terjadwal",
+        'Tutor sebaya (santri yang paham membimbing temannya)'
+      ]
+    };
+    const TINDAK_OPSI_KEY = 'IMDA_TINDAK_OPSI';
+    let tindakOpsiDirty = false;
+    function getTindakOpsi() {
+      try {
+        const o = JSON.parse(localStorage.getItem(TINDAK_OPSI_KEY) || 'null');
+        if (o && Array.isArray(o.analisa) && Array.isArray(o.rencana)) return o;
+      } catch (e) {}
+      return { analisa: TINDAK_OPSI_DEFAULT.analisa.slice(), rencana: TINDAK_OPSI_DEFAULT.rencana.slice() };
+    }
+    function setTindakOpsi(o, dirty) {
+      try { localStorage.setItem(TINDAK_OPSI_KEY, JSON.stringify({ analisa: o.analisa, rencana: o.rencana })); } catch (e) {}
+      tindakOpsiDirty = !!dirty;
+    }
+    // dipanggil saat data server diterima
+    function applyServerTindakOpsi(srv) {
+      if (!srv || !Array.isArray(srv.analisa)) return;
+      if (tindakOpsiDirty) return;   // jangan timpa perubahan yang belum disimpan
+      if (srv.exists) setTindakOpsi(srv, false);
+      try { if (masterDataSubtab === 'tindak') renderTindakOpsi(); } catch (e) {}
+    }
+    function setTindakStatus(t, cls) {
+      const el = document.getElementById('md-tindak-status');
+      if (el) { el.textContent = t; el.className = 'text-[11px] mt-1 ' + (cls || 'text-slate-500'); }
+    }
+    function renderTindakOpsi() {
+      const o = getTindakOpsi();
+      const w = canWrite();
+      ['analisa', 'rencana'].forEach(key => {
+        const ol = document.getElementById('md-tindak-list-' + key);
+        if (!ol) return;
+        if (!o[key].length) { ol.innerHTML = '<li class="text-xs italic text-slate-400">Belum ada pilihan.</li>'; return; }
+        ol.innerHTML = o[key].map((t, i) => `
+          <li class="flex items-start gap-2 p-2 rounded-lg border border-slate-200 bg-slate-50 text-xs">
+            <span class="font-mono font-bold text-slate-400 w-5 text-right shrink-0">${i + 1}.</span>
+            <span class="flex-1 min-w-0 text-slate-800 dark:text-slate-100 break-words" dir="auto">${escapeHtml(t)}</span>
+            ${w ? `<span class="flex items-center gap-0.5 shrink-0">
+              <button type="button" title="Naikkan" onclick="geserTindakOpsi('${key}', ${i}, -1)" class="px-1.5 py-0.5 rounded hover:bg-slate-200 text-slate-500 cursor-pointer" ${i === 0 ? 'disabled style="opacity:.3"' : ''}>▲</button>
+              <button type="button" title="Turunkan" onclick="geserTindakOpsi('${key}', ${i}, 1)" class="px-1.5 py-0.5 rounded hover:bg-slate-200 text-slate-500 cursor-pointer" ${i === o[key].length - 1 ? 'disabled style="opacity:.3"' : ''}>▼</button>
+              <button type="button" title="Ubah" onclick="ubahTindakOpsi('${key}', ${i})" class="px-1.5 py-0.5 rounded hover:bg-sky-100 text-sky-700 cursor-pointer">✏️</button>
+              <button type="button" title="Hapus" onclick="hapusTindakOpsi('${key}', ${i})" class="px-1.5 py-0.5 rounded hover:bg-rose-100 text-rose-600 cursor-pointer">🗑️</button>
+            </span>` : ''}
+          </li>`).join('');
+      });
+      if (tindakOpsiDirty) setTindakStatus('Ada perubahan yang belum disimpan ke Spreadsheet.', 'text-amber-600 font-semibold');
+      else setTindakStatus(`${o.analisa.length} pilihan analisa • ${o.rencana.length} pilihan rencana`, 'text-slate-500');
+    }
+    function ubahDaftarTindak(fn) {
+      if (denyWrite()) return;
+      const o = getTindakOpsi();
+      fn(o);
+      setTindakOpsi(o, true);
+      renderTindakOpsi();
+    }
+    function tambahTindakOpsi(key) {
+      const inp = document.getElementById('md-tindak-input-' + key);
+      const v = inp ? inp.value.replace(/\s+/g, ' ').trim() : '';
+      if (!v) { showToast('Tulis teks pilihan terlebih dahulu.', 'warning'); return; }
+      const o = getTindakOpsi();
+      if (o[key].some(t => t.toLowerCase() === v.toLowerCase())) { showToast('Pilihan itu sudah ada.', 'warning'); return; }
+      ubahDaftarTindak(o2 => o2[key].push(v.slice(0, 500)));
+      inp.value = '';
+      inp.focus();
+    }
+    function ubahTindakOpsi(key, i) {
+      const o = getTindakOpsi();
+      const v = prompt('Ubah teks pilihan:', o[key][i]);
+      if (v === null) return;
+      const t = v.replace(/\s+/g, ' ').trim();
+      if (!t) return;
+      ubahDaftarTindak(o2 => { o2[key][i] = t.slice(0, 500); });
+    }
+    function hapusTindakOpsi(key, i) {
+      const o = getTindakOpsi();
+      if (!confirm('Hapus pilihan ini?\n\n' + o[key][i])) return;
+      ubahDaftarTindak(o2 => o2[key].splice(i, 1));
+    }
+    function geserTindakOpsi(key, i, d) {
+      ubahDaftarTindak(o2 => { const j = i + d; if (j < 0 || j >= o2[key].length) return; const t = o2[key][i]; o2[key][i] = o2[key][j]; o2[key][j] = t; });
+    }
+    function resetTindakOpsi() {
+      if (!confirm('Ganti daftar dengan contoh bawaan? Daftar sekarang akan diganti (belum tersimpan sampai Anda menekan Simpan).')) return;
+      ubahDaftarTindak(o2 => { o2.analisa = TINDAK_OPSI_DEFAULT.analisa.slice(); o2.rencana = TINDAK_OPSI_DEFAULT.rencana.slice(); });
+    }
+    function simpanTindakOpsi() {
+      if (denyWrite()) return;
+      const o = getTindakOpsi();
+      const payload = { analisa: o.analisa, rencana: o.rencana };
+      const isGas = (typeof google !== 'undefined' && google.script && google.script.run);
+      const url = getApiUrl();
+      const done = (res) => {
+        if (res && res.success) { tindakOpsiDirty = false; renderTindakOpsi(); setTindakStatus('Tersimpan di Spreadsheet (sheet MASTER_TINDAK_LANJUT) ✓', 'text-emerald-600 font-semibold'); showToast('Daftar pilihan tindak lanjut tersimpan.', 'success'); }
+        else setTindakStatus('Belum tersimpan: ' + ((res && res.error) || 'kesalahan server'), 'text-rose-600 font-semibold');
+      };
+      setTindakStatus('Menyimpan…', 'text-slate-500');
+      if (isGas) {
+        google.script.run.withSuccessHandler(done).withFailureHandler(err => setTindakStatus('Belum tersimpan: ' + err, 'text-rose-600 font-semibold')).saveTindakOpsi(authP(payload));
+        return;
+      }
+      if (!url) { setTindakStatus('Tersimpan di browser ini saja (Spreadsheet belum terhubung).', 'text-amber-600 font-semibold'); return; }
+      const viaPost = () => {
+        fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'saveTindakOpsi', data: payload, token: getApiToken() }) })
+          .then(() => { tindakOpsiDirty = false; renderTindakOpsi(); setTindakStatus('Dikirim ke Spreadsheet (klik Refresh Data untuk memastikan).', 'text-amber-600 font-semibold'); })
+          .catch(() => setTindakStatus('Gagal mengirim. Daftar aman di browser ini.', 'text-rose-600 font-semibold'));
+      };
+      const getUrl = url + (url.includes('?') ? '&' : '?') + 'action=saveTindakOpsi&data=' + encodeURIComponent(JSON.stringify(payload)) + '&token=' + encodeURIComponent(getApiToken()) + '&_t=' + Date.now();
+      if (getUrl.length > 6000) { viaPost(); return; }
+      fetch(getUrl, { method: 'GET', redirect: 'follow' })
+        .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+        .then(done)
+        .catch(() => viaPost());
+    }
+    // pilihan cepat di kotak catatan butir (Rekap Fan)
+    function tindakOpsiSelect(key, qNum, args) {
+      const list = getTindakOpsi()[key] || [];
+      if (!list.length) return '';
+      return `<select class="perm-write w-full text-[11px] p-1.5 rounded-lg border border-dashed border-sky-300 bg-white text-slate-600 cursor-pointer" aria-label="Pilih dari daftar"
+        onchange="pakaiTindakOpsi(this, '${key === 'analisa' ? 'cat-a-' : 'cat-t-'}${qNum}', ${args})">
+        <option value="">➕ Pilih dari daftar Menu Data…</option>
+        ${list.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('')}
+      </select>`;
+    }
+    function pakaiTindakOpsi(sel, taId, scope, fan, qNum, shortLabel) {
+      const v = sel.value;
+      sel.value = '';
+      if (!v || !canWrite()) return;
+      const ta = document.getElementById(taId);
+      if (!ta) return;
+      const cur = ta.value.trim();
+      if (cur.split('\n').some(l => l.replace(/^[-•]\s*/, '').trim() === v)) { showToast('Pilihan itu sudah ada di catatan.', 'info'); return; }
+      ta.value = cur ? cur + '\n- ' + v : '- ' + v;
+      saveCatatanButir(scope, fan, qNum, shortLabel);
+    }
+    Object.assign(window, { renderTindakOpsi, tambahTindakOpsi, ubahTindakOpsi, hapusTindakOpsi, geserTindakOpsi, resetTindakOpsi, simpanTindakOpsi, pakaiTindakOpsi });
+
     function renderCatatanFields(scope, fanName, q) {
       const d = loadCatatan(scope, fanName)[q.q_num] || {};
       const args = `'${jsq(scope)}', '${jsq(fanName)}', ${q.q_num}, '${jsq(q.shortLabel)}'`;
@@ -9915,15 +10412,17 @@
       return `
         <div class="mt-2 rounded-xl border border-sky-200 bg-sky-50/50 p-3 space-y-2" data-catatan="${q.q_num}">
           <div class="flex items-center justify-between gap-2 text-[11px] font-black text-slate-700 uppercase tracking-wide">
-            <span>\ud83d\udcdd Catatan Tindak Lanjut</span>
+            <span>\ud83d\udcdd Catatan Tindak Lanjut <span class="ml-1 px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 normal-case tracking-normal font-bold">${escapeHtml(catatanScopeLabel(String(scope)))}</span></span>
             <span id="cat-status-${q.q_num}" class="text-[10px] font-medium normal-case text-slate-400">${(d.analisa || d.tindak) ? 'Tersimpan' : 'Otomatis tersimpan saat selesai mengetik'}</span>
           </div>
           <div class="space-y-1">
             <label for="cat-a-${q.q_num}" class="block text-[11px] font-bold text-slate-600">Analisa penyebab kesalahan santri:</label>
+            ${tindakOpsiSelect('analisa', q.q_num, args)}
             <textarea id="cat-a-${q.q_num}" rows="3" dir="auto" class="${ta}" placeholder="Mengapa santri banyak salah di butir ini?" onblur="saveCatatanButir(${args})">${escapeHtml(d.analisa || '')}</textarea>
           </div>
           <div class="space-y-1">
             <label for="cat-t-${q.q_num}" class="block text-[11px] font-bold text-slate-600">Rencana tindak lanjut / remedial:</label>
+            ${tindakOpsiSelect('rencana', q.q_num, args)}
             <textarea id="cat-t-${q.q_num}" rows="3" dir="auto" class="${ta}" placeholder="Langkah perbaikan yang akan dilakukan pengajar" onblur="saveCatatanButir(${args})">${escapeHtml(d.tindak || '')}</textarea>
           </div>
         </div>`;
