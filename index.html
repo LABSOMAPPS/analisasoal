@@ -519,6 +519,12 @@
     .rf-scope.on { background: #0369a1; color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
     .dark .rf-scope { color: #cbd5e1; }
     .dark .rf-scope.on { background: #0891b2; color: #fff; }
+    /* ===== MODE RINGKAS: keterangan / petunjuk disembunyikan (tombol ⓘ di header) ===== */
+    body.ket-off section.tab-content :is(h1, h2, h3, h4) + p,
+    body.ket-off .ket-info,
+    body.ket-off #rekapfan-print-menu [role=menuitem] > div + div { display: none !important; }
+    #btn-ket-toggle.on { background: #0e7490; color: #fff; border-color: #0e7490; }
+    .dark #btn-ket-toggle.on { background: #0891b2; color: #fff; border-color: #0891b2; }
     /* ===== NAVIGASI BAWAH (HP) ===== */
     #mobile-bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
     .bnav-item { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; height: 100%; padding: 0 2px 8px;
@@ -625,6 +631,11 @@
             <svg id="theme-icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
             </svg>
+          </button>
+
+          <!-- Tampilkan / sembunyikan keterangan -->
+          <button id="btn-ket-toggle" type="button" onclick="toggleKeterangan()" aria-pressed="false" class="mh-btn w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#133042] hover:bg-slate-200 dark:hover:bg-[#1a3d52] text-slate-700 dark:text-slate-200 transition shadow-2xs border border-slate-200 dark:border-slate-700 flex items-center justify-center cursor-pointer" title="Tampilkan keterangan &amp; petunjuk">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
           </button>
 
           <!-- 4. Fullscreen Button -->
@@ -1075,7 +1086,7 @@
           </div>
 
           <!-- Alert Penjelasan Mode Hitung SALAH vs BENAR -->
-          <div id="input-mode-explanation-banner" class="p-3 rounded-xl bg-blue-50/80 border border-blue-200 text-xs flex items-center justify-between gap-2 transition-all">
+          <div id="input-mode-explanation-banner" class="ket-info p-3 rounded-xl bg-blue-50/80 border border-blue-200 text-xs flex items-center justify-between gap-2 transition-all">
             <div class="flex items-center gap-2">
               <span id="input-mode-badge-icon" class="text-base">ℹ️</span>
               <span id="input-mode-explanation-text" class="text-slate-800 font-medium">
@@ -1730,7 +1741,7 @@
 
         <!-- Bottom Action Bar -->
         <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <div class="text-slate-500">
+          <div class="ket-info text-slate-500">
             💡 Teks narasi yang disimpan otomatis tersinkron ke kartu <strong>Rekap Analisis 3 Butir Soal Terendah</strong> di menu Rekap Fan.
           </div>
           <div class="flex items-center gap-2">
@@ -1779,7 +1790,7 @@
 
         <!-- Legend -->
         <div id="rk-table-wrapper" class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2 bg-slate-50 dark:bg-[#133042] p-2.5 rounded-lg border border-slate-200 dark:border-[#1a3d52]">
+          <div class="ket-info flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2 bg-slate-50 dark:bg-[#133042] p-2.5 rounded-lg border border-slate-200 dark:border-[#1a3d52]">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-semibold text-slate-700">Keterangan:</span>
               <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-sky-500"></span> Sangat Mudah (&ge;80%)</span>
@@ -1788,7 +1799,7 @@
               <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-orange-500"></span> Sulit (20-39%)</span>
               <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-red-500"></span> Sangat Sulit (&lt;20%)</span>
             </div>
-            <span class="text-slate-500 italic">💡 Tip: Klik nama Fan untuk melihat grafik diagnostik butir soal</span>
+            <span class="ket-info text-slate-500 italic">💡 Tip: Klik nama Fan untuk melihat grafik diagnostik butir soal</span>
           </div>
 
           <!-- Table Container -->
@@ -2020,7 +2031,7 @@
           <!-- Populated via JS -->
         </div>
 
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600 dark:text-slate-300">
+        <div class="ket-info flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600 dark:text-slate-300">
           <span class="font-bold">Keterangan warna per butir soal:</span>
           <span class="inline-flex items-center gap-1.5"><span class="inline-block w-4 h-4 rounded" style="background:linear-gradient(135deg,#fde68a,#fbbf24);box-shadow:inset 0 0 0 1.5px #d97706"></span> 3 tertinggi</span>
           <span class="inline-flex items-center gap-1.5"><span class="inline-block w-4 h-4 rounded" style="background:#ef4444;box-shadow:inset 0 0 0 1.5px #b91c1c"></span> 3 terendah</span>
@@ -5181,6 +5192,29 @@
       applyRekapFanZoom();
     }
     window.rekapFanZoom = rekapFanZoom;
+    // ---- Mode ringkas: keterangan & petunjuk disembunyikan, tampil bila tombol ⓘ ditekan ----
+    function applyKeterangan() {
+      let on = false;
+      try { on = localStorage.getItem('IMDA_TAMPIL_KET') === '1'; } catch (e) {}
+      document.body.classList.toggle('ket-off', !on);
+      const b = document.getElementById('btn-ket-toggle');
+      if (b) {
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.title = on ? 'Sembunyikan keterangan & petunjuk' : 'Tampilkan keterangan & petunjuk';
+      }
+      return on;
+    }
+    function toggleKeterangan() {
+      let on = false;
+      try { on = localStorage.getItem('IMDA_TAMPIL_KET') === '1'; } catch (e) {}
+      try { localStorage.setItem('IMDA_TAMPIL_KET', on ? '0' : '1'); } catch (e) {}
+      const now = applyKeterangan();
+      showToast(now ? 'Keterangan & petunjuk ditampilkan.' : 'Tampilan ringkas: keterangan disembunyikan.', 'info');
+    }
+    window.toggleKeterangan = toggleKeterangan;
+    applyKeterangan();
+
     try { applyRekapFanZoom(); } catch (e) {}
 
     window.toggleRekapFanPrintMenu = toggleRekapFanPrintMenu;
@@ -5513,7 +5547,7 @@
               }).join('')}
             </div>
 
-            <div class="bg-white/90 p-3 rounded-xl border border-rose-200/70 flex items-start gap-2.5 text-xs text-slate-700">
+            <div class="ket-info bg-white/90 p-3 rounded-xl border border-rose-200/70 flex items-start gap-2.5 text-xs text-slate-700">
               <span class="text-amber-500 text-base leading-none">💡</span>
               <div>
                 <strong class="text-slate-900">Rekomendasi Tindak Lanjut Asatidz / Pengajar:</strong>
@@ -5562,10 +5596,16 @@
         validQuestions = qStats;
       }
 
+      // Label sumbu X: cukup nomor soal; singkatan tipe (PG/ML/ES) ditulis sekali di bawah nomor pertama tiap tipe
+      const axisParts = validQuestions.map(q => {
+        const m = String(q.shortLabel || '').match(/^(.*?)\s*(\d+)$/);
+        return m ? { tipe: m[1].trim(), no: m[2] } : { tipe: '', no: String(q.shortLabel || q.q_num) };
+      });
+      const axisTypeStart = axisParts.map((a, i) => i === 0 || a.tipe !== axisParts[i - 1].tipe);
       state.charts.fanComp = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: validQuestions.map(q => q.shortLabel), // Menampilkan nomor soal per tipe (PG 1, ML 1, ES 1)
+          labels: axisParts.map((a, i) => axisTypeStart[i] && a.tipe ? [a.no, a.tipe] : a.no),
           datasets: [{
             label: `Daya Serap ${kelasLabel} (%)`,
             data: validQuestions.map(q => q.pct),
@@ -5645,7 +5685,20 @@
             }
           },
           scales: {
-            x: { ticks: { font: { size: Math.round(11 * rekapFanFs() * rekapFanZoomVal()) } } },
+            x: {
+              ticks: {
+                maxRotation: 0, minRotation: 0, autoSkip: false,
+                font: { size: Math.round(11 * rekapFanFs() * rekapFanZoomVal()) },
+                // layar sempit: nomor ditampilkan berselang, tetapi nomor pertama tiap tipe selalu tampil
+                callback: function (val, index) {
+                  const lbl = this.getLabelForValue(val);
+                  const fsz = Math.round(11 * rekapFanFs() * rekapFanZoomVal());
+                  const step = Math.max(1, Math.ceil(axisParts.length * fsz * 1.9 / Math.max(1, this.chart.chartArea ? this.chart.chartArea.width : this.chart.width)));
+                  if (step === 1 || axisTypeStart[index] || index % step === 0) return lbl;
+                  return '';
+                }
+              }
+            },
             y: {
               beginAtZero: true,
               max: 100,
