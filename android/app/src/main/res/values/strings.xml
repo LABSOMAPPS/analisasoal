@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Analisa Soal</string>
+    <string name="channel_name">Pemberitahuan Analisa Soal</string>
+    <string name="channel_desc">Data nilai terbaru, penyimpanan, unduhan, dan pembaruan aplikasi</string>
+</resources>
